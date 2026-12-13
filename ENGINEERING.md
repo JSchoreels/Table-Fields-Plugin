@@ -60,7 +60,7 @@ them. Instead, `smartTableField` (a `StateField`) computes a `DecorationSet`:
 - When the selection intersects a table's range, that table is **skipped** → Obsidian shows raw
   source so the user can edit it directly. This is the deliberate "controls when idle, source when
   editing" behavior.
-- On mobile, text columns use a native `textarea` inside the widget. During a text edit,
+- On desktop and mobile, text columns use a native `textarea` inside the widget. During a text edit,
   `updateDOM` refreshes the source ranges for all cells while keeping the focused field and
   its selection. Changes from outside the widget still rebuild it.
 - `editorLivePreviewField` gates the whole thing off in Source mode.
@@ -122,3 +122,8 @@ comment.
 Pure logic (config parsing, pipe-cell range replacement, load/wiring) is verified with an offline
 Node harness that stubs the `obsidian` module — no Obsidian GUI needed. The CM6 Live Preview path
 and the post-processor path are verified manually in Obsidian against the example note.
+
+In Live Preview on both desktop and mobile, select part of a text cell and replace it with a
+longer value. Check that the caret stays in place, Escape restores the original value, and
+changing a checkbox on the next row still updates only that cell. Switch to Source mode to
+verify the Markdown, then back to Live Preview to check both controls.

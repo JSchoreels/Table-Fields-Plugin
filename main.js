@@ -10,7 +10,7 @@
  *     *inactive* (rendered) tables. This is the stable path (Q3).
  *   - ctx.getSectionInfo(el) hands back the full doc text + the table's source line range,
  *     so we can locate and replace the exact cell on write-back.
- *   - Mobile Live Preview keeps native text fields alongside the interactive controls.
+ *   - Live Preview keeps native text fields alongside the interactive controls.
  *     Source mode and selections inside the replaced range show the Markdown instead.
  *
  * Config lives in an HTML comment directly above the table (PRD §10, Strategy A), e.g.:
@@ -24,7 +24,7 @@
  *   -->
  */
 
-const { Plugin, Platform, Notice, MarkdownView, Menu, PluginSettingTab, MarkdownRenderer, Component, editorLivePreviewField } = require("obsidian");
+const { Plugin, Notice, MarkdownView, Menu, PluginSettingTab, MarkdownRenderer, Component, editorLivePreviewField } = require("obsidian");
 const { StateField, RangeSetBuilder } = require("@codemirror/state");
 const { EditorView, Decoration, WidgetType } = require("@codemirror/view");
 
@@ -81,7 +81,7 @@ function isChecked(raw) {
 	return /^\[[xX]\]$/.test(raw.trim());
 }
 
-// Use the same boundaries for mobile edits and Reading view write-back.
+// Use the same boundaries for Live Preview edits and Reading view write-back.
 function rowPipes(line) {
 	const pipes = [];
 	for (let i = 0; i < line.length; i++) {
@@ -131,7 +131,7 @@ module.exports = class MarkdownSmartTablesPlugin extends Plugin {
 		// Reading view + inactive Live Preview content: markdown post-processor.
 		this.registerMarkdownPostProcessor((el, ctx) => this.enhanceTables(el, ctx));
 
-		// Live Preview uses a widget with native mobile text fields.
+		// Live Preview uses a widget with native text fields.
 		this.registerEditorExtension(smartTableField);
 
 		this.addCommand({
@@ -414,14 +414,14 @@ function dispatchCell(view, cell, newValue) {
 	view.dispatch({ changes: { from: cell.from, to: cell.to, insert: " " + newValue + " " } });
 }
 
-// Preserve the native selection and keyboard while the editor maps a mobile edit.
-const mobileTables = new WeakMap();
+// Preserve the native selection and keyboard while the editor maps a cell edit.
+const tableModels = new WeakMap();
 
-function renderMobileText(td, col, getCell, view, model) {
-	td.classList.add("tf-mobile-cell");
-	const size = td.createEl("span", { cls: "tf-mobile-size" });
+function renderTextCell(td, col, getCell, view, model) {
+	td.classList.add("tf-text-cell");
+	const size = td.createEl("span", { cls: "tf-text-size" });
 	size.setAttribute("aria-hidden", "true");
-	const input = td.createEl("textarea", { cls: "tf-mobile-text" });
+	const input = td.createEl("textarea", { cls: "tf-text-input" });
 	input.setAttribute("aria-label", col.name);
 	input.setAttribute("enterkeyhint", "done");
 	input.rows = 1;
@@ -477,8 +477,7 @@ function renderWidgetCell(td, col, getCell, view, model) {
 	const raw = (getCell().text || "").trim();
 	switch (col.type) {
 		case "text":
-			if (Platform.isMobile) renderMobileText(td, col, getCell, view, model);
-			else td.textContent = raw;
+			renderTextCell(td, col, getCell, view, model);
 			break;
 		case "checkbox": {
 			if (!CHECKBOX_RE.test(raw)) { td.textContent = raw; return; }
@@ -535,7 +534,7 @@ class SmartTableWidget extends WidgetType {
 		return other && other.data && other.data.signature === this.data.signature;
 	}
 	updateDOM(wrap) {
-		const model = mobileTables.get(wrap);
+		const model = tableModels.get(wrap);
 		if (!model?.editing) return false;
 		// A longer value shifts the ranges used by every later control in this table.
 		model.rows = this.data.rows;
@@ -544,7 +543,7 @@ class SmartTableWidget extends WidgetType {
 	toDOM(view) {
 		const wrap = activeDocument.createElement("div");
 		const model = { rows: this.data.rows, editing: false };
-		if (Platform.isMobile) mobileTables.set(wrap, model);
+		tableModels.set(wrap, model);
 		wrap.className = "tf-lp-wrap";
 		const table = activeDocument.createElement("table");
 		table.className = "tf-table tf-lp-table";

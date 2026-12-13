@@ -125,13 +125,13 @@
 	cursor: context-menu;
 }
 
-/* Mobile Live Preview: the span sizes the cell and the native field covers it. */
-.tf-lp-table td.tf-mobile-cell {
+/* Live Preview: the span sizes the cell and the native field covers it. */
+.tf-lp-table td.tf-text-cell {
 	position: relative;
 	vertical-align: top;
 }
 
-.tf-mobile-cell .tf-mobile-size {
+.tf-text-cell .tf-text-size {
 	display: block;
 	visibility: hidden;
 	min-width: 3ch;
@@ -139,7 +139,7 @@
 	overflow-wrap: anywhere;
 }
 
-.tf-lp-table td.tf-mobile-cell textarea.tf-mobile-text {
+.tf-lp-table td.tf-text-cell textarea.tf-text-input {
 	position: absolute;
 	inset: 0;
 	box-sizing: border-box;
@@ -159,11 +159,12 @@
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 	resize: none;
+	cursor: text;
 	-webkit-touch-callout: default;
 	-webkit-user-select: text;
 	user-select: text;
 }
 
-.tf-lp-table td.tf-mobile-cell textarea.tf-mobile-text:focus {
+.tf-lp-table td.tf-text-cell textarea.tf-text-input:focus {
 	box-shadow: inset 0 0 0 1px var(--interactive-accent);
 }
