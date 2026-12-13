@@ -75,16 +75,15 @@ open it again to refresh the rendered dropdown.
 1. Write a normal Markdown table.
 2. Put your cursor in it and run the command **"Table Fields: Mark table under cursor as Table
    Fields"** — it looks at your data and sets up the columns for you.
-3. Want to change a column? **Right-click its header** and pick the type (text, checkbox, dropdown,
-   date, money, or percent).
+3. In Live Preview, right-click a header and choose **Table Fields: Column type** to change its type.
 
-That's it. Click your checkboxes and dropdowns; everything saves back into the note automatically.
+To insert a row, click in a text cell and run **Table: Add row below** from the command palette.
+You can also right-click a cell and open **Table** for row, column and alignment actions.
+An empty checkbox cell starts unchecked. Ticking it saves the value in the note.
 
 ## Each field type keeps one kind of value tidy
 
-- **Text columns** — in Live Preview, click or tap a cell to select or edit its text. Changes
-  save as you type. Press Enter or Done to finish, or Escape to restore the original value.
-  Pasted line breaks become spaces.
+- **Text columns** — click or tap to select and edit text in Obsidian’s own Live Preview editor.
 - **Checkbox columns** — turn a column of `done / not done` into clickable boxes.
 - **Dropdown (select) columns** — give a column a fixed set of choices (like *Todo / Doing / Done*)
   so everyone uses the same words.

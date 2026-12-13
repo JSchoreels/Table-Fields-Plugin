@@ -98,73 +98,19 @@
 	border-color: var(--interactive-accent);
 }
 
-/* Live Preview widget table (replaces the native CM6 table when the cursor is outside) */
-.tf-lp-wrap {
-	margin: var(--p-spacing) 0;
-	overflow-x: auto;
-}
-
-.tf-lp-table {
-	border-collapse: collapse;
-	width: auto;
-}
-
-.tf-lp-table th,
-.tf-lp-table td {
-	border: 1px solid var(--background-modifier-border);
-	padding: 4px 8px;
-}
-
-.tf-lp-table th {
-	background: var(--background-secondary);
-	font-weight: var(--font-semibold);
-	text-align: left;
-}
-
-.tf-lp-table th.tf-th {
-	cursor: context-menu;
-}
-
-/* Live Preview: the span sizes the cell and the native field covers it. */
-.tf-lp-table td.tf-text-cell {
-	position: relative;
-	vertical-align: top;
-}
-
-.tf-text-cell .tf-text-size {
+/* Keep Obsidian's cell editor, drag handles and context menu. Only replace
+   the inactive display value. The native editor owns the focused cell. */
+.cm-table-widget .table-editor td > .tf-field {
 	display: block;
-	visibility: hidden;
-	min-width: 3ch;
-	white-space: pre-wrap;
-	overflow-wrap: anywhere;
+	padding: var(--table-cell-padding);
+	pointer-events: none;
 }
 
-.tf-lp-table td.tf-text-cell textarea.tf-text-input {
-	position: absolute;
-	inset: 0;
-	box-sizing: border-box;
-	width: 100%;
-	min-width: 0;
-	height: 100%;
-	min-height: 0;
-	margin: 0;
-	padding: inherit;
-	border: 0;
-	border-radius: 0;
-	background: transparent;
-	color: inherit;
-	box-shadow: none;
-	font: inherit;
-	letter-spacing: inherit;
-	white-space: pre-wrap;
-	overflow-wrap: anywhere;
-	resize: none;
-	cursor: text;
-	-webkit-touch-callout: default;
-	-webkit-user-select: text;
-	user-select: text;
+.cm-table-widget .table-editor td > .tf-field > :is(input, select) {
+	pointer-events: auto;
 }
 
-.tf-lp-table td.tf-text-cell textarea.tf-text-input:focus {
-	box-shadow: inset 0 0 0 1px var(--interactive-accent);
+.cm-table-widget .table-editor td:has(> .tf-field) > .table-cell-wrapper:not([data-ignore-swipe]),
+.cm-table-widget .table-editor td:has(> .table-cell-wrapper[data-ignore-swipe]) > .tf-field {
+	display: none;
 }
